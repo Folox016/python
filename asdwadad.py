@@ -1,19 +1,22 @@
+
 import tkinter as tk
 
 ## claudia
 
 # felix
 
-#aroa
+# aroa
 
 # 1. Creamos la ventana principal
 ventana_madre = tk.Tk()
 ventana_madre.title("cult")
 ventana_madre.geometry("1024x1024")
 ventana_madre.resizable(False, False)
-    
+
 # 2. Cargamos las imágenes
 imagen_fondo = tk.PhotoImage(file="imatge1.png")
+imagen_fondo2 = tk.PhotoImage(file="imatge2.png")
+
 imagen_personaje = tk.PhotoImage(file="personaje.png")
 imagen_personaje2 = tk.PhotoImage(file="personaje2.png")
 imagen_personaje3 = tk.PhotoImage(file="personaje3.png")
@@ -32,7 +35,11 @@ canvas = tk.Canvas(
 canvas.pack(fill="both", expand=True)
 
 # 4. Añadimos la imagen de fondo
-canvas.create_image(0, 0, image=imagen_fondo, anchor="nw")
+fondo = canvas.create_image(
+    0, 0,
+    image=imagen_fondo,
+    anchor="nw"
+)
 
 # 5. Añadimos el personaje
 personaje = canvas.create_image(
@@ -42,6 +49,7 @@ personaje = canvas.create_image(
 
 # 6. Variables de animación
 animacion_activa = False
+pantalla_actual = 1
 
 # 7. Límites del mapa
 limite_izquierda = 30
@@ -49,7 +57,47 @@ limite_derecha = 994
 limite_arriba = 30
 limite_abajo = 994
 
-# 8. Función para mover y animar al personaje
+# 8. Límites del cuadrado negro (puerta)
+puerta_izquierda = 390
+puerta_derecha = 660
+puerta_arriba = 0
+puerta_abajo = 100
+
+
+# 9. Comprobamos si el personaje entra en la puerta
+def comprobar_puerta():
+
+    global pantalla_actual
+
+    x, y = canvas.coords(personaje)
+
+    if (puerta_izquierda < x < puerta_derecha and
+        puerta_arriba < y < puerta_abajo):
+
+        cambiar_pantalla()
+
+
+# 10. Cambiamos de pantalla
+def cambiar_pantalla():
+
+    global pantalla_actual
+
+    if pantalla_actual == 1:
+
+        pantalla_actual = 2
+
+        # Cambiamos el fondo a imatge2.png
+        canvas.itemconfig(fondo, image=imagen_fondo2)
+
+        # Colocamos al personaje en el centro
+        canvas.coords(personaje, 512, 948)
+
+        # Recuperamos la imagen original
+        canvas.itemconfig(personaje, image=imagen_personaje)
+
+
+# 11. Funciones para mover el personaje
+
 def mover_izquierda(event):
 
     global animacion_activa
@@ -60,6 +108,8 @@ def mover_izquierda(event):
         canvas.move(personaje, -10, 0)
 
     canvas.itemconfig(personaje, image=imagen_personaje8)
+
+    comprobar_puerta()
 
     if not animacion_activa:
         animacion_activa = True
@@ -77,6 +127,8 @@ def mover_derecha(event):
 
     canvas.itemconfig(personaje, image=imagen_personaje6)
 
+    comprobar_puerta()
+
     if not animacion_activa:
         animacion_activa = True
         ventana_madre.after(200, volver_derecha)
@@ -92,6 +144,8 @@ def mover_arriba(event):
         canvas.move(personaje, 0, -10)
 
     canvas.itemconfig(personaje, image=imagen_personaje4)
+
+    comprobar_puerta()
 
     if not animacion_activa:
         animacion_activa = True
@@ -109,12 +163,15 @@ def mover_abajo(event):
 
     canvas.itemconfig(personaje, image=imagen_personaje2)
 
+    comprobar_puerta()
+
     if not animacion_activa:
         animacion_activa = True
         ventana_madre.after(200, volver_normal)
 
 
-# 9. Volvemos a la imagen original
+# 12. Volvemos a las imágenes originales
+
 def volver_normal():
 
     global animacion_activa
@@ -147,11 +204,12 @@ def volver_izquierda():
     animacion_activa = False
 
 
-# 10. Vinculamos las teclas
+# 13. Vinculamos las teclas
 ventana_madre.bind("<a>", mover_izquierda)
 ventana_madre.bind("<d>", mover_derecha)
 ventana_madre.bind("<w>", mover_arriba)
 ventana_madre.bind("<s>", mover_abajo)
 
-# 11. Bucle principal
+
+# 14. Bucle principal
 ventana_madre.mainloop()
