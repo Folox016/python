@@ -7,13 +7,12 @@ import tkinter as tk
 
 # aroa
 
-# 1. Creamos la ventana principal
 ventana_madre = tk.Tk()
 ventana_madre.title("cult")
 ventana_madre.geometry("1024x1024")
 ventana_madre.resizable(False, False)
 
-# 2. Cargamos las imágenes
+#Imagenes
 imagen_fondo = tk.PhotoImage(file="imatge1.png")
 imagen_fondo2 = tk.PhotoImage(file="imatge2.png")
 imagen_fondo3 = tk.PhotoImage(file="imatge3.png")
@@ -27,7 +26,6 @@ imagen_personaje6 = tk.PhotoImage(file="personaje6.png")
 imagen_personaje7 = tk.PhotoImage(file="personaje7.png")
 imagen_personaje8 = tk.PhotoImage(file="personaje8.png")
 
-# 3. Creamos el Canvas
 canvas = tk.Canvas(
     ventana_madre,
     width=1024,
@@ -35,60 +33,67 @@ canvas = tk.Canvas(
 )
 canvas.pack(fill="both", expand=True)
 
-# 4. Añadimos la imagen de fondo
+#Fondo
 fondo = canvas.create_image(
     0, 0,
     image=imagen_fondo,
     anchor="nw"
 )
 
-# 5. Añadimos el personaje
+#Personaje
 personaje = canvas.create_image(
     600, 250,
     image=imagen_personaje
 )
 
-# 6. Variables de animación
 animacion_activa = False
 pantalla_actual = 1
 
-# 7. Límites del mapa
+#Limites mapa
 limite_izquierda = 30
 limite_derecha = 994
 limite_arriba = 30
 limite_abajo = 994
 
-# 8. Límites de las puertas
+## Puertas
 
-# Puerta de la primera pantalla (arriba, centro)
+#Puerta primera a segunda pantalla
 puerta_izquierda = 390
 puerta_derecha = 660
 puerta_arriba = 0
 puerta_abajo = 100
 
-# Puerta de la segunda pantalla (abajo, centro)
+#Puerta segunda a primera pantalla
 puerta_izquierda2 = 390
 puerta_derecha2 = 660
 puerta_arriba2 = 924
 puerta_abajo2 = 1024
 
-# Puerta de la segunda pantalla (arriba, centro)
+#Puerta segunda a tercera pantalla
 puerta_izquierda3 = 390
 puerta_derecha3 = 660
 puerta_arriba3 = 0
 puerta_abajo3 = 100
 
-# 9. Comprobamos si el personaje entra en la puerta
+#Puerta tercera a segunda pantalla
+puerta_izquierda4 = 390
+puerta_derecha4 = 660
+puerta_arriba4 = 924
+puerta_abajo4 = 1024
+
+#Ver si el pj esta dentro de las puertas
+
 def comprobar_puerta():
 
     global pantalla_actual
 
     x, y = canvas.coords(personaje)
 
-    if (puerta_izquierda < x < puerta_derecha and
-        puerta_arriba < y < puerta_abajo):
+    if pantalla_actual == 1:
+        if (puerta_izquierda < x < puerta_derecha and
+            puerta_arriba < y < puerta_abajo):
 
-        cambiar_pantalla()
+            cambiar_pantalla()
 
 
 def comprobar_puerta2():
@@ -97,10 +102,12 @@ def comprobar_puerta2():
 
     x, y = canvas.coords(personaje)
 
-    if (puerta_izquierda2 < x < puerta_derecha2 and
-        puerta_arriba2 < y < puerta_abajo2):
+    if pantalla_actual == 2:
+        if (puerta_izquierda2 < x < puerta_derecha2 and
+            puerta_arriba2 < y < puerta_abajo2):
 
-        cambiar_pantalla2()
+            cambiar_pantalla2()
+
 
 def comprobar_puerta3():
 
@@ -108,12 +115,27 @@ def comprobar_puerta3():
 
     x, y = canvas.coords(personaje)
 
-    if (puerta_izquierda3 < x < puerta_derecha3 and
-        puerta_arriba3 < y < puerta_abajo3):
+    if pantalla_actual == 2:
+        if (puerta_izquierda3 < x < puerta_derecha3 and
+            puerta_arriba3 < y < puerta_abajo3):
 
-        cambiar_pantalla3()
+            cambiar_pantalla3()
 
-# 10. Cambiamos de pantalla
+def comprobar_puerta4():
+
+    global pantalla_actual
+
+    x, y = canvas.coords(personaje)
+
+    if pantalla_actual == 3:
+        if (puerta_izquierda4 < x < puerta_derecha4 and
+            puerta_arriba4 < y < puerta_abajo4):
+
+            cambiar_pantalla4()
+
+
+#Cambiar pantalla
+
 def cambiar_pantalla():
 
     global pantalla_actual
@@ -122,7 +144,6 @@ def cambiar_pantalla():
 
         pantalla_actual = 2
 
-        # Cambiamos la imagen de fondo
         canvas.itemconfig(fondo, image=imagen_fondo2)
 
         # Posición del personaje
@@ -139,13 +160,13 @@ def cambiar_pantalla2():
 
         pantalla_actual = 1
 
-        # Cambiamos la imagen de fondo
         canvas.itemconfig(fondo, image=imagen_fondo)
 
         # Posición del personaje
-        canvas.coords(personaje, 500, 120)
+        canvas.coords(personaje, 512, 120)
 
         canvas.itemconfig(personaje, image=imagen_personaje)
+
 
 def cambiar_pantalla3():
 
@@ -155,7 +176,6 @@ def cambiar_pantalla3():
 
         pantalla_actual = 3
 
-        # Cambiamos la imagen de fondo
         canvas.itemconfig(fondo, image=imagen_fondo3)
 
         # Posición del personaje
@@ -164,7 +184,23 @@ def cambiar_pantalla3():
         canvas.itemconfig(personaje, image=imagen_personaje)
 
 
-# 11. Funciones para mover el personaje
+def cambiar_pantalla4():
+
+    global pantalla_actual
+
+    if pantalla_actual == 3:
+
+        pantalla_actual = 2
+
+        canvas.itemconfig(fondo, image=imagen_fondo2)
+
+        # Posición del personaje
+        canvas.coords(personaje, 512, 120)
+
+        canvas.itemconfig(personaje, image=imagen_personaje)
+
+
+#Mover personaje
 
 def mover_izquierda(event):
 
@@ -179,6 +215,8 @@ def mover_izquierda(event):
 
     comprobar_puerta()
     comprobar_puerta2()
+    comprobar_puerta3()
+    comprobar_puerta4()
 
     if not animacion_activa:
         animacion_activa = True
@@ -198,6 +236,8 @@ def mover_derecha(event):
 
     comprobar_puerta()
     comprobar_puerta2()
+    comprobar_puerta3()
+    comprobar_puerta4()
 
     if not animacion_activa:
         animacion_activa = True
@@ -217,6 +257,8 @@ def mover_arriba(event):
 
     comprobar_puerta()
     comprobar_puerta2()
+    comprobar_puerta3()
+    comprobar_puerta4()
 
     if not animacion_activa:
         animacion_activa = True
@@ -236,13 +278,15 @@ def mover_abajo(event):
 
     comprobar_puerta()
     comprobar_puerta2()
+    comprobar_puerta3()
+    comprobar_puerta4()
 
     if not animacion_activa:
         animacion_activa = True
         ventana_madre.after(200, volver_normal)
 
 
-# 12. Volvemos a las imágenes originales
+#Correr personaje
 
 def volver_normal():
 
@@ -276,12 +320,11 @@ def volver_izquierda():
     animacion_activa = False
 
 
-# 13. Vinculamos las teclas
+#Mover personaje
+
 ventana_madre.bind("<a>", mover_izquierda)
 ventana_madre.bind("<d>", mover_derecha)
 ventana_madre.bind("<w>", mover_arriba)
 ventana_madre.bind("<s>", mover_abajo)
 
-
-# 14. Bucle principal
 ventana_madre.mainloop()
