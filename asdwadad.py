@@ -1,12 +1,6 @@
 
 import tkinter as tk
 
-## claudia
-
-# felix
-
-# aroa
-
 ventana_madre = tk.Tk()
 ventana_madre.title("cult")
 ventana_madre.geometry("1024x1024")
@@ -16,6 +10,7 @@ ventana_madre.resizable(False, False)
 imagen_fondo = tk.PhotoImage(file="imatge1.png")
 imagen_fondo2 = tk.PhotoImage(file="imatge2.png")
 imagen_fondo3 = tk.PhotoImage(file="imatge3.png")
+imagen_fondo4 = tk.PhotoImage(file="imatge4.png")
 
 imagen_personaje = tk.PhotoImage(file="personaje.png")
 imagen_personaje2 = tk.PhotoImage(file="personaje2.png")
@@ -81,6 +76,12 @@ puerta_derecha4 = 660
 puerta_arriba4 = 924
 puerta_abajo4 = 1024
 
+#Puerta tercera a cuarta pantalla
+puerta_izquierda5 = 390
+puerta_derecha5 = 660
+puerta_arriba5 = 0
+puerta_abajo5 = 100
+
 #Ver si el pj esta dentro de las puertas
 
 def comprobar_puerta():
@@ -133,6 +134,17 @@ def comprobar_puerta4():
 
             cambiar_pantalla4()
 
+def comprobar_puerta5():
+
+    global pantalla_actual
+
+    x, y = canvas.coords(personaje)
+
+    if pantalla_actual == 3:
+        if (puerta_izquierda5 < x < puerta_derecha5 and
+            puerta_arriba5 < y < puerta_abajo5):
+
+            cambiar_pantalla5()
 
 #Cambiar pantalla
 
@@ -199,6 +211,21 @@ def cambiar_pantalla4():
 
         canvas.itemconfig(personaje, image=imagen_personaje)
 
+def cambiar_pantalla5():
+
+    global pantalla_actual
+
+    if pantalla_actual == 3:
+
+        pantalla_actual = 4
+
+        canvas.itemconfig(fondo, image=imagen_fondo4)
+
+        #Posicion pj
+        canvas.coords(personaje, 512, 900)
+
+        canvas.itemconfig(personaje, image=imagen_personaje)
+
 
 #Mover personaje
 
@@ -217,6 +244,7 @@ def mover_izquierda(event):
     comprobar_puerta2()
     comprobar_puerta3()
     comprobar_puerta4()
+    comprobar_puerta5()
 
     if not animacion_activa:
         animacion_activa = True
@@ -238,6 +266,7 @@ def mover_derecha(event):
     comprobar_puerta2()
     comprobar_puerta3()
     comprobar_puerta4()
+    comprobar_puerta5()
 
     if not animacion_activa:
         animacion_activa = True
@@ -259,6 +288,7 @@ def mover_arriba(event):
     comprobar_puerta2()
     comprobar_puerta3()
     comprobar_puerta4()
+    comprobar_puerta5()
 
     if not animacion_activa:
         animacion_activa = True
@@ -280,6 +310,7 @@ def mover_abajo(event):
     comprobar_puerta2()
     comprobar_puerta3()
     comprobar_puerta4()
+    comprobar_puerta5()
 
     if not animacion_activa:
         animacion_activa = True
