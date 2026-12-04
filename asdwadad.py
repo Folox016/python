@@ -16,6 +16,7 @@ ventana_madre.resizable(False, False)
 # 2. Cargamos las imágenes
 imagen_fondo = tk.PhotoImage(file="imatge1.png")
 imagen_fondo2 = tk.PhotoImage(file="imatge2.png")
+imagen_fondo3 = tk.PhotoImage(file="imatge3.png")
 
 imagen_personaje = tk.PhotoImage(file="personaje.png")
 imagen_personaje2 = tk.PhotoImage(file="personaje2.png")
@@ -71,6 +72,11 @@ puerta_derecha2 = 660
 puerta_arriba2 = 924
 puerta_abajo2 = 1024
 
+# Puerta de la segunda pantalla (arriba, centro)
+puerta_izquierda3 = 390
+puerta_derecha3 = 660
+puerta_arriba3 = 0
+puerta_abajo3 = 100
 
 # 9. Comprobamos si el personaje entra en la puerta
 def comprobar_puerta():
@@ -96,6 +102,16 @@ def comprobar_puerta2():
 
         cambiar_pantalla2()
 
+def comprobar_puerta3():
+
+    global pantalla_actual
+
+    x, y = canvas.coords(personaje)
+
+    if (puerta_izquierda3 < x < puerta_derecha3 and
+        puerta_arriba3 < y < puerta_abajo3):
+
+        cambiar_pantalla3()
 
 # 10. Cambiamos de pantalla
 def cambiar_pantalla():
@@ -128,6 +144,22 @@ def cambiar_pantalla2():
 
         # Posición del personaje
         canvas.coords(personaje, 500, 120)
+
+        canvas.itemconfig(personaje, image=imagen_personaje)
+
+def cambiar_pantalla3():
+
+    global pantalla_actual
+
+    if pantalla_actual == 2:
+
+        pantalla_actual = 3
+
+        # Cambiamos la imagen de fondo
+        canvas.itemconfig(fondo, image=imagen_fondo3)
+
+        # Posición del personaje
+        canvas.coords(personaje, 512, 900)
 
         canvas.itemconfig(personaje, image=imagen_personaje)
 
