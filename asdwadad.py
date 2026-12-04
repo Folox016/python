@@ -57,11 +57,19 @@ limite_derecha = 994
 limite_arriba = 30
 limite_abajo = 994
 
-# 8. Límites del cuadrado negro (puerta)
+# 8. Límites de las puertas
+
+# Puerta de la primera pantalla (arriba, centro)
 puerta_izquierda = 390
 puerta_derecha = 660
 puerta_arriba = 0
 puerta_abajo = 100
+
+# Puerta de la segunda pantalla (abajo, centro)
+puerta_izquierda2 = 390
+puerta_derecha2 = 660
+puerta_arriba2 = 924
+puerta_abajo2 = 1024
 
 
 # 9. Comprobamos si el personaje entra en la puerta
@@ -77,6 +85,18 @@ def comprobar_puerta():
         cambiar_pantalla()
 
 
+def comprobar_puerta2():
+
+    global pantalla_actual
+
+    x, y = canvas.coords(personaje)
+
+    if (puerta_izquierda2 < x < puerta_derecha2 and
+        puerta_arriba2 < y < puerta_abajo2):
+
+        cambiar_pantalla2()
+
+
 # 10. Cambiamos de pantalla
 def cambiar_pantalla():
 
@@ -86,13 +106,29 @@ def cambiar_pantalla():
 
         pantalla_actual = 2
 
-        # Cambiamos el fondo a imatge2.png
+        # Cambiamos la imagen de fondo
         canvas.itemconfig(fondo, image=imagen_fondo2)
 
-        # Colocamos al personaje en el centro
-        canvas.coords(personaje, 512, 948)
+        # Posición del personaje
+        canvas.coords(personaje, 512, 900)
 
-        # Recuperamos la imagen original
+        canvas.itemconfig(personaje, image=imagen_personaje)
+
+
+def cambiar_pantalla2():
+
+    global pantalla_actual
+
+    if pantalla_actual == 2:
+
+        pantalla_actual = 1
+
+        # Cambiamos la imagen de fondo
+        canvas.itemconfig(fondo, image=imagen_fondo)
+
+        # Posición del personaje
+        canvas.coords(personaje, 500, 120)
+
         canvas.itemconfig(personaje, image=imagen_personaje)
 
 
@@ -110,6 +146,7 @@ def mover_izquierda(event):
     canvas.itemconfig(personaje, image=imagen_personaje8)
 
     comprobar_puerta()
+    comprobar_puerta2()
 
     if not animacion_activa:
         animacion_activa = True
@@ -128,6 +165,7 @@ def mover_derecha(event):
     canvas.itemconfig(personaje, image=imagen_personaje6)
 
     comprobar_puerta()
+    comprobar_puerta2()
 
     if not animacion_activa:
         animacion_activa = True
@@ -146,6 +184,7 @@ def mover_arriba(event):
     canvas.itemconfig(personaje, image=imagen_personaje4)
 
     comprobar_puerta()
+    comprobar_puerta2()
 
     if not animacion_activa:
         animacion_activa = True
@@ -164,6 +203,7 @@ def mover_abajo(event):
     canvas.itemconfig(personaje, image=imagen_personaje2)
 
     comprobar_puerta()
+    comprobar_puerta2()
 
     if not animacion_activa:
         animacion_activa = True
