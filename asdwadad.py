@@ -6,12 +6,13 @@ ventana_madre.title("cult")
 ventana_madre.geometry("1024x1024")
 ventana_madre.resizable(False, False)
 
-#Imagenes
+#Imagenes fondo
 imagen_fondo = tk.PhotoImage(file="imatge1.png")
 imagen_fondo2 = tk.PhotoImage(file="imatge2.png")
 imagen_fondo3 = tk.PhotoImage(file="imatge3.png")
 imagen_fondo4 = tk.PhotoImage(file="imatge4.png")
 
+#Imagenes pj
 imagen_personaje = tk.PhotoImage(file="personaje.png")
 imagen_personaje2 = tk.PhotoImage(file="personaje2.png")
 imagen_personaje3 = tk.PhotoImage(file="personaje3.png")
