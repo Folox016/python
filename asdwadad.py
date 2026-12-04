@@ -146,7 +146,7 @@ def cambiar_pantalla():
 
         canvas.itemconfig(fondo, image=imagen_fondo2)
 
-        # Posición del personaje
+        #Posicion pj
         canvas.coords(personaje, 512, 900)
 
         canvas.itemconfig(personaje, image=imagen_personaje)
@@ -162,7 +162,7 @@ def cambiar_pantalla2():
 
         canvas.itemconfig(fondo, image=imagen_fondo)
 
-        # Posición del personaje
+        #Posicion pj
         canvas.coords(personaje, 512, 120)
 
         canvas.itemconfig(personaje, image=imagen_personaje)
@@ -178,7 +178,7 @@ def cambiar_pantalla3():
 
         canvas.itemconfig(fondo, image=imagen_fondo3)
 
-        # Posición del personaje
+        #Posicion pj
         canvas.coords(personaje, 512, 900)
 
         canvas.itemconfig(personaje, image=imagen_personaje)
@@ -194,7 +194,7 @@ def cambiar_pantalla4():
 
         canvas.itemconfig(fondo, image=imagen_fondo2)
 
-        # Posición del personaje
+        #Posicion pj
         canvas.coords(personaje, 512, 120)
 
         canvas.itemconfig(personaje, image=imagen_personaje)
