@@ -90,7 +90,6 @@ bicho2 = None
 fase_final = False
 
 ## Puertas
-
 # Puerta primera a segunda pantalla
 puerta_izquierda = 390
 puerta_derecha = 660
@@ -121,7 +120,6 @@ puerta_derecha5 = 660
 puerta_arriba5 = 0
 puerta_abajo5 = 100
 
-
 # Comprobar colisiones entre dos objetos
 def hay_colision(objeto1, objeto2):
 
@@ -137,13 +135,11 @@ def hay_colision(objeto1, objeto2):
         caja1[1] < caja2[3] and
         caja1[3] > caja2[1])
 
-
 # Actualizar vida
 def actualizar_vida():
     canvas.itemconfig(
         texto_vida,
         text="Vida: " + str(vida))
-
 
 # Pantalla de victoria
 def pantalla_victoria():
@@ -194,7 +190,6 @@ def pantalla_victoria():
         512, 560,
         window=boton_salir)
 
-
 # Repetir juego
 def repetir_juego():
     ventana_madre.destroy()
@@ -204,7 +199,6 @@ def repetir_juego():
         sys.executable,
         *sys.argv)
 
-
 # Eliminar personaje
 def morir_personaje():
     global personaje_muerto
@@ -212,7 +206,6 @@ def morir_personaje():
     if vida <= 0 and not personaje_muerto:
         personaje_muerto = True
         canvas.delete(personaje)
-
 
 # Generar enemigos
 def generar_enemigos():
