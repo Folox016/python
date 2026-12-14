@@ -1,4 +1,3 @@
-
 import tkinter as tk
 import math
 import os
@@ -14,6 +13,9 @@ vida = 20
 daño = 2
 personaje_muerto = False
 juego_ganado = False
+
+# Vida enemigo final
+vida_bicho2 = 6
 
 # Imagenes fondo
 imagen_fondo = tk.PhotoImage(file="imatge1.png")
@@ -39,6 +41,7 @@ imagen_ataque4 = tk.PhotoImage(file="ataque4.png")
 
 # Imagen enemigo
 imagen_bicho = tk.PhotoImage(file="bicho.png")
+imagen_bicho2 = tk.PhotoImage(file="bicho2.png")
 
 canvas = tk.Canvas(
     ventana_madre,
@@ -81,6 +84,10 @@ enemigos = []
 ataques = []
 enemigos_generados = False
 bucle_enemigos = None
+
+# Enemigo final
+bicho2 = None
+fase_final = False
 
 ## Puertas
 
@@ -206,6 +213,7 @@ def morir_personaje():
         personaje_muerto = True
         canvas.delete(personaje)
 
+
 # Generar enemigos
 def generar_enemigos():
     global enemigos_generados
@@ -232,17 +240,17 @@ def generar_enemigos():
 
 # Movimiento enemigos
 def mover_enemigos():
-    global bucle_enemigos, vida
+    global bucle_enemigos, vida, bicho2
+    global fase_final, vida_bicho2
 
     if pantalla_actual != 4 or personaje_muerto or juego_ganado:
         return
 
-    if not enemigos:
-        return
-
     px, py = canvas.coords(personaje)
 
+    # Movimiento de los bichos
     for enemigo in enemigos[:]:
+
         ex, ey = canvas.coords(enemigo)
 
         dx = px - ex
@@ -274,24 +282,85 @@ def mover_enemigos():
             if personaje_muerto:
                 return
 
-    # Comprobar ataques
+    # Comprobar ataques contra los bichos
     for ataque in ataques[:]:
+
         for enemigo in enemigos[:]:
+
             if hay_colision(ataque, enemigo):
                 canvas.delete(enemigo)
                 enemigos.remove(enemigo)
                 break
 
-    # Comprobar si todos los enemigos estan muertos
-    if not enemigos:
-        pantalla_victoria()
-        return
+    # Cuando mueren los bichos aparece bicho2
+    if not enemigos and not fase_final:
 
-    if not personaje_muerto:
+        fase_final = True
+        vida_bicho2 = 6
+
+        bicho2 = canvas.create_image(
+            512, 150,
+            image=imagen_bicho2)
+
+    # Movimiento del enemigo final
+    if fase_final and bicho2 is not None:
+
+        ex, ey = canvas.coords(bicho2)
+
+        dx = px - ex
+        dy = py - ey
+
+        distancia = math.sqrt(dx**2 + dy**2)
+
+        if distancia > 0:
+
+            velocidad = 2
+
+            movimiento_x = (dx / distancia) * velocidad
+            movimiento_y = (dy / distancia) * velocidad
+
+            canvas.move(
+                bicho2,
+                movimiento_x,
+                movimiento_y)
+
+        # Comprobar si bicho2 toca al personaje
+        if hay_colision(bicho2, personaje):
+
+            vida -= 2
+            actualizar_vida()
+
+            canvas.coords(bicho2, 512, 150)
+
+            morir_personaje()
+
+            if personaje_muerto:
+                return
+
+        # Comprobar ataques contra bicho2
+        for ataque in ataques[:]:
+
+            if bicho2 is not None and hay_colision(ataque, bicho2):
+                vida_bicho2 -= daño
+
+                canvas.delete(ataque)
+                ataques.remove(ataque)
+
+                if vida_bicho2 <= 0:
+
+                    canvas.delete(bicho2)
+                    bicho2 = None
+
+                    pantalla_victoria()
+                    return
+
+                break
+
+    if not personaje_muerto and not juego_ganado:
+
         bucle_enemigos = ventana_madre.after(
             30,
             mover_enemigos)
-
 
 def comprobar_puerta():
     global pantalla_actual
@@ -303,7 +372,6 @@ def comprobar_puerta():
             puerta_arriba < y < puerta_abajo):
             cambiar_pantalla()
 
-
 def comprobar_puerta2():
     global pantalla_actual
 
@@ -313,7 +381,6 @@ def comprobar_puerta2():
         if (puerta_izquierda2 < x < puerta_derecha2 and
             puerta_arriba2 < y < puerta_abajo2):
             cambiar_pantalla2()
-
 
 def comprobar_puerta3():
     global pantalla_actual
@@ -325,7 +392,6 @@ def comprobar_puerta3():
             puerta_arriba3 < y < puerta_abajo3):
             cambiar_pantalla3()
 
-
 def comprobar_puerta4():
     global pantalla_actual
 
@@ -335,7 +401,6 @@ def comprobar_puerta4():
         if (puerta_izquierda4 < x < puerta_derecha4 and
             puerta_arriba4 < y < puerta_abajo4):
             cambiar_pantalla4()
-
 
 def comprobar_puerta5():
     global pantalla_actual
@@ -347,7 +412,6 @@ def comprobar_puerta5():
             puerta_arriba5 < y < puerta_abajo5):
             cambiar_pantalla5()
 
-
 # Cambiar pantalla
 def cambiar_pantalla():
     global pantalla_actual
@@ -358,7 +422,6 @@ def cambiar_pantalla():
         canvas.itemconfig(fondo, image=imagen_fondo2)
         canvas.coords(personaje, 512, 900)
         canvas.itemconfig(personaje, image=imagen_personaje)
-
 
 def cambiar_pantalla2():
     global pantalla_actual
@@ -402,7 +465,6 @@ def cambiar_pantalla5():
 
         generar_enemigos()
 
-
 # Ataque del personaje
 def atacar(event):
     if personaje_muerto or juego_ganado:
@@ -423,13 +485,11 @@ def atacar(event):
             image=imagen_ataque2)
 
     elif direccion == "arriba":
-
         ataque = canvas.create_image(
             x, y - 110,
             image=imagen_ataque3)
 
     else:
-
         ataque = canvas.create_image(
             x, y + 110,
             image=imagen_ataque4)
@@ -445,9 +505,7 @@ def atacar(event):
         200,
         eliminar_ataque)
 
-
 # Mover personaje
-
 def mover_izquierda(event):
     global animacion_activa, direccion
 
@@ -472,7 +530,6 @@ def mover_izquierda(event):
     if not animacion_activa:
         animacion_activa = True
         ventana_madre.after(200, volver_izquierda)
-
 
 def mover_derecha(event):
     global animacion_activa, direccion
@@ -550,7 +607,6 @@ def mover_abajo(event):
         ventana_madre.after(200, volver_normal)
 
 # Correr personaje
-
 def volver_normal():
     global animacion_activa
 
@@ -574,11 +630,13 @@ def volver_derecha():
 
     if personaje_muerto or juego_ganado:
         return
+
     canvas.itemconfig(personaje, image=imagen_personaje5)
     animacion_activa = False
 
 def volver_izquierda():
     global animacion_activa
+
     if personaje_muerto or juego_ganado:
         return
 
